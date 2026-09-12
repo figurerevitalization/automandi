@@ -1,0 +1,149 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+ * Theme tokens. Every brand/accent/slate Tailwind color resolves to one of
+ * these CSS variables (see tailwind.config.ts), so toggling [data-theme]
+ * on <html> re-themes the whole site without touching component classes.
+ */
+:root {
+  color-scheme: dark;
+
+  /* Brand Scale (Surfaces & Neutrals in Dark Mode) */
+  --brand-50: 248 250 252;
+  --brand-100: 241 245 249;
+  --brand-200: 226 232 240;
+  --brand-300: 148 163 184;
+  --brand-400: 71 85 105;
+  --brand-500: 44 62 80;
+  --brand-600: 30 41 59;     /* Elevated chip/button fill */
+  --brand-700: 37 49 67;     /* Crisp borders & dividers */
+  --brand-800: 19 25 36;     /* Card background (#131924) */
+  --brand-900: 11 15 23;     /* Page background (#0b0f17) */
+
+  /* Accent Scale (Energetic Supercar Crimson) */
+  --accent-50: 254 242 242;
+  --accent-100: 254 226 226;
+  --accent-200: 254 202 202;
+  --accent-300: 252 165 165;
+  --accent-400: 248 113 113;
+  --accent-500: 239 68 68;   /* Primary accent - vibrant red */
+  --accent-600: 220 38 38;   /* Primary hover */
+  --accent-700: 185 28 28;
+  --accent-800: 153 27 27;
+
+  /* Slate Scale (Typography in Dark Mode) */
+  --slate-50: 248 250 252;   /* Primary Headings / Text (White) */
+  --slate-100: 241 245 249;  /* Secondary Text (Off-white) */
+  --slate-200: 226 232 240;  /* Sub-text */
+  --slate-300: 203 213 225;  /* Muted labels */
+  --slate-400: 148 163 184;  /* Muted metadata (WCAG AA > 5.2:1 against #131924) */
+  --slate-500: 100 116 139;  /* Placeholders / Icons */
+  --slate-600: 71 85 105;
+  --slate-700: 51 65 85;
+  --slate-800: 30 41 59;
+  --slate-900: 15 23 42;
+
+  --page-bg: var(--brand-900);
+  --page-fg: var(--slate-50);
+  --scrollbar-thumb: var(--brand-700);
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+
+  /* Brand Scale (Surfaces & Neutrals in Light Mode) */
+  --brand-50: 15 23 42;      /* Dark accent element */
+  --brand-100: 30 41 59;
+  --brand-200: 226 232 240;
+  --brand-300: 203 213 225;
+  --brand-400: 148 163 184;
+  --brand-500: 220 38 38;    /* Brand accent */
+  --brand-600: 241 245 249;  /* Light secondary button bg */
+  --brand-700: 226 232 240;  /* Light crisp border */
+  --brand-800: 255 255 255;  /* Card background (Pure White) */
+  --brand-900: 244 246 249;  /* Page background (Porcelain Gray) */
+
+  /* Accent Scale (Deep Vivid Crimson for Light Theme) */
+  --accent-50: 254 242 242;
+  --accent-100: 254 226 226;
+  --accent-200: 254 202 202;
+  --accent-300: 248 113 113;
+  --accent-400: 220 38 38;   /* Primary accent - rich red for high light contrast */
+  --accent-500: 220 38 38;   /* Primary button background */
+  --accent-600: 185 28 28;   /* Primary hover */
+  --accent-700: 153 27 27;
+  --accent-800: 127 29 29;
+
+  /* Slate Scale (Typography in Light Mode) */
+  --slate-50: 15 23 42;      /* Primary Headings / Text (Deep Navy-Black: #0f172a) */
+  --slate-100: 30 41 59;     /* Secondary Headings / Body text (#1e293b) */
+  --slate-200: 51 65 85;     /* Medium dark body text (#334155) */
+  --slate-300: 71 85 105;    /* Muted text (#475569) */
+  --slate-400: 71 85 105;    /* Muted metadata (WCAG AA > 6:1 against White) */
+  --slate-500: 100 116 139;  /* Input placeholders (#64748b) */
+  --slate-600: 148 163 184;
+  --slate-700: 203 213 225;  /* High contrast light border */
+  --slate-800: 241 245 249;  /* Light pill background */
+  --slate-900: 255 255 255;  /* White background */
+
+  --page-bg: var(--brand-900);
+  --page-fg: var(--slate-50);
+  --scrollbar-thumb: var(--slate-700);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  color: rgb(var(--page-fg));
+  background: rgb(var(--page-bg));
+}
+
+/* Smooth site-wide transition when theme changes */
+*,
+*::before,
+*::after {
+  transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease, fill 0.3s ease, stroke 0.3s ease;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-thumb {
+  background: rgb(var(--scrollbar-thumb));
+  border-radius: 999px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.container-page {
+  @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+}
+
+/* Action Buttons with high contrast */
+.btn-primary {
+  @apply inline-flex items-center justify-center gap-2 rounded-full bg-accent-500 px-5 py-2.5 text-sm font-semibold text-white shadow-md transition hover:bg-accent-600 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60;
+}
+
+.btn-secondary {
+  @apply inline-flex items-center justify-center gap-2 rounded-full border border-brand-700 bg-brand-800 px-5 py-2.5 text-sm font-semibold text-slate-50 shadow-sm transition hover:border-accent-500 hover:text-accent-500 active:scale-[0.98];
+}
+
+.btn-accent {
+  @apply inline-flex items-center justify-center gap-2 rounded-full bg-brand-600 px-5 py-2.5 text-sm font-semibold text-slate-50 shadow-sm transition hover:bg-brand-500 active:scale-[0.98];
+}
+
+.input-field {
+  @apply w-full rounded-xl border border-brand-700 bg-brand-800 px-3.5 py-2.5 text-sm text-slate-50 shadow-sm outline-none transition placeholder:text-slate-500 focus:border-accent-500 focus:ring-1 focus:ring-accent-500;
+}
+
+.card {
+  @apply rounded-xl2 border border-brand-700 bg-brand-800 shadow-card transition hover:shadow-cardHover;
+}

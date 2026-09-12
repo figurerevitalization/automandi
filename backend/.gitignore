@@ -1,0 +1,5 @@
+node_modules/
+.env
+uploads/cars/*
+!uploads/cars/.gitkeep
+npm-debug.log*

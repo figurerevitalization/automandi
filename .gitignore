@@ -1,0 +1,30 @@
+# Dependencies
+node_modules/
+
+# Build output
+frontend/.next/
+backend/dist/
+
+# Environment secrets — never commit these
+.env
+.env.local
+.env.*.local
+
+# User-uploaded content
+backend/uploads/*
+!backend/uploads/**/.gitkeep
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS/editor cruft
+.DS_Store
+Thumbs.db
+
+# Raw 3D-model source assets — large (one file exceeds GitHub's 100MB limit)
+# and not needed to run the app; processed models used by the site live in
+# frontend/public/models/ and ARE tracked normally.
+/LAMP/
+/PORSHA 3D Model/
+*.zip
